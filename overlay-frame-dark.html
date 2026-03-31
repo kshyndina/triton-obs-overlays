@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;900&display=swap');
+
+  :root {
+    --bg: #171717;
+    --text: #fff;
+    --pill-bg: #7a4ba0;
+    --content-bg: #fff;
+
+    /* Layout (computed from Figma at 1512 -> 1920x1080) */
+    --header-h: 95px;
+    --cam-x: 199px;  --cam-w: 800px;  --cam-h: 450px;
+    --cam1-y: 130px; --cam2-y: 610px;
+    --chat-x: 1029px; --chat-y: 130px;
+    --chat-w: 692px;  --chat-h: 930px;
+    --panel-r: 24px;
+    --content-r: 40px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+
+  /* ── SVG frame: theme bg + white content + transparent panel cutouts ── */
+  .frame { position: absolute; top: 0; left: 0; z-index: 1; }
+
+  /* ── Header text ── */
+  .header {
+    position: absolute; top: 0; left: 0;
+    width: 1920px; height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 100px;
+    z-index: 10;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+  }
+
+  .header-left, .header-right {
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .show-title {
+    font-size: 50px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: -0.02em;
+  }
+
+  .secondary { font-size: 38px; font-weight: 500; }
+
+  .triton-logo { display: flex; align-items: center; }
+  .triton-logo svg { height: 52px; width: auto; }
+
+  /* ── Panel borders (subtle, on top of cutouts) ── */
+  .panel-border {
+    position: absolute;
+    border: 1px solid rgba(23, 23, 23, 0.05);
+    border-radius: var(--panel-r);
+    box-shadow: 0px 3px 5px 0 rgba(23, 23, 23, 0.05);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .cam1-border { left: var(--cam-x); top: var(--cam1-y); width: var(--cam-w); height: var(--cam-h); }
+  .cam2-border { left: var(--cam-x); top: var(--cam2-y); width: var(--cam-w); height: var(--cam-h); }
+  .chat-border { left: var(--chat-x); top: var(--chat-y); width: var(--chat-w); height: var(--chat-h); }
+
+  /* ── Pills: hang from top of each panel ── */
+  .pill {
+    position: absolute;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px; font-weight: 500;
+    color: #fff;
+    background: var(--pill-bg);
+    padding: 4px 30px;
+    border-radius: 0 0 16px 16px;
+    transform: translateX(-50%);
+    z-index: 12;
+  }
+
+  .pill-cam1 { left: calc(var(--cam-x) + var(--cam-w) / 2); top: var(--cam1-y); }
+  .pill-cam2 { left: calc(var(--cam-x) + var(--cam-w) / 2); top: var(--cam2-y); }
+  .pill-chat { left: calc(var(--chat-x) + var(--chat-w) / 2); top: var(--chat-y); }
+
+</style>
+</head>
+<body>
+
+  <!-- ═══ FRAME: dark bg + white content + transparent panel cutouts ═══ -->
+  <svg class="frame" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <mask id="m">
+        <rect width="1920" height="1080" fill="white"/>
+        <!-- Camera 1 cutout -->
+        <rect x="199" y="130" width="800" height="450" rx="24" fill="black"/>
+        <!-- Camera 2 cutout -->
+        <rect x="199" y="610" width="800" height="450" rx="24" fill="black"/>
+        <!-- Chat cutout -->
+        <rect x="1029" y="130" width="692" height="930" rx="24" fill="black"/>
+      </mask>
+    </defs>
+    <!-- Full-canvas theme background -->
+    <rect width="1920" height="1080" fill="#171717" mask="url(#m)"/>
+    <!-- White content card (rounded top corners only) -->
+    <path d="M110,95 H1810 Q1850,95 1850,135 V1080 H70 V135 Q70,95 110,95 Z" fill="white" mask="url(#m)"/>
+  </svg>
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <div class="header-left">
+      <span class="show-title" id="showTitle">PIRATES PARLEY</span>
+      <span class="secondary" id="episodeTag">Episode 1</span>
+    </div>
+    <div class="header-right">
+      <span class="secondary">Powered by</span>
+      <div class="triton-logo">
+        <svg width="246" height="72" viewBox="0 0 246 72" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <g filter="url(#f0)">
+            <path d="M35.988 61.976C50.341 61.976 61.976 50.341 61.976 35.988C61.976 21.635 50.341 10 35.988 10C21.635 10 10 21.635 10 35.988C10 50.341 21.635 61.976 35.988 61.976Z" fill="url(#p0)"/>
+            <mask id="lm" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="10" y="10" width="52" height="52">
+              <path d="M35.988 61.976C50.341 61.976 61.976 50.341 61.976 35.988C61.976 21.635 50.341 10 35.988 10C21.635 10 10 21.635 10 35.988C10 50.341 21.635 61.976 35.988 61.976Z" fill="#D9D9D9"/>
+            </mask>
+            <g mask="url(#lm)">
+              <path d="M40.846 31.865C25.523 22.954 10.794 28.252 5.345 31.965V72.607H77.551V30.56C71.701 34.608 56.17 40.776 40.846 31.865Z" fill="url(#p1)"/>
+              <path d="M36.63 35.468C52.894 26.037 68.526 31.645 74.309 35.574V78.583H-2.326V34.087C3.883 38.37 20.367 44.898 36.63 35.468Z" fill="url(#p2)"/>
+              <path d="M57.629 52.367C39.046 41.611 21.185 48.007 14.577 52.489V101.549H102.139V50.793C95.045 55.678 76.211 63.124 57.629 52.367Z" fill="url(#p3)"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M35.988 58.669C48.515 58.669 58.669 48.515 58.669 35.988C58.669 23.461 48.515 13.307 35.988 13.307C23.461 13.307 13.307 23.461 13.307 35.988C13.307 48.515 23.461 58.669 35.988 58.669ZM35.988 62.33C50.536 62.33 62.33 50.536 62.33 35.988C62.33 21.44 50.536 9.646 35.988 9.646C21.44 9.646 9.646 21.44 9.646 35.988C9.646 50.536 21.44 62.33 35.988 62.33Z" fill="white"/>
+            </g>
+          </g>
+          <path d="M86.523 50.07V27.74H78.451V21.686H101.769V27.74H93.698V50.07H86.523Z" fill="#F7F7F7"/>
+          <path d="M115.672 50.07H108.497V21.686H122.04C125.597 21.686 128.183 22.493 129.797 24.108C131.441 25.692 132.264 28.039 132.264 31.147C132.264 33.479 131.681 35.482 130.515 37.156C129.349 38.8 127.809 39.832 125.896 40.25L125.851 40.385C126.598 40.863 127.421 41.655 128.318 42.761C129.214 43.867 130.096 45.078 130.963 46.393C131.86 47.679 132.652 48.89 133.34 50.025V50.07H124.999L120.156 42.896C119.738 42.268 119.394 41.82 119.125 41.551C118.886 41.281 118.587 41.117 118.228 41.057C117.899 40.998 117.361 40.968 116.614 40.968H115.672V50.07ZM120.874 27.516H115.672V35.138H120.874C122.369 35.138 123.4 34.839 123.968 34.241C124.566 33.644 124.865 32.672 124.865 31.327C124.865 29.982 124.566 29.01 123.968 28.412C123.4 27.815 122.369 27.516 120.874 27.516Z" fill="#F7F7F7"/>
+          <path d="M148.162 50.07H140.987V21.686H148.162V50.07Z" fill="#F7F7F7"/>
+          <path d="M162.972 50.07V27.74H154.9V21.686H178.218V27.74H170.147V50.07H162.972Z" fill="#F7F7F7"/>
+          <path d="M184.049 35.856C184.049 32.239 184.453 29.369 185.26 27.246C186.097 25.124 187.517 23.599 189.52 22.673C191.553 21.746 194.378 21.283 197.996 21.283C200.716 21.283 202.973 21.537 204.767 22.045C206.56 22.553 207.98 23.375 209.027 24.511C210.073 25.647 210.805 27.157 211.224 29.04C211.672 30.893 211.897 33.165 211.897 35.856C211.897 38.576 211.672 40.878 211.224 42.761C210.805 44.615 210.073 46.109 209.027 47.245C207.98 48.381 206.56 49.203 204.767 49.711C202.973 50.22 200.716 50.474 197.996 50.474C195.275 50.474 193.018 50.22 191.224 49.711C189.431 49.203 188.01 48.381 186.964 47.245C185.918 46.109 185.17 44.615 184.722 42.761C184.274 40.878 184.049 38.576 184.049 35.856ZM197.996 44.196C199.909 44.196 201.344 43.957 202.3 43.479C203.257 43 203.9 42.163 204.228 40.968C204.557 39.742 204.722 38.038 204.722 35.856C204.722 33.704 204.557 32.029 204.228 30.834C203.9 29.638 203.257 28.801 202.3 28.323C201.344 27.815 199.909 27.56 197.996 27.56C196.112 27.56 194.677 27.815 193.691 28.323C192.734 28.801 192.076 29.638 191.718 30.834C191.389 32.029 191.224 33.704 191.224 35.856C191.224 38.038 191.389 39.742 191.718 40.968C192.076 42.163 192.734 43 193.691 43.479C194.677 43.957 196.112 44.196 197.996 44.196Z" fill="#F7F7F7"/>
+          <path d="M238.361 21.686H245.536V50.07H238.406L230.335 38.053C229.707 37.097 229.184 36.289 228.765 35.632C228.346 34.974 227.958 34.316 227.599 33.659C227.24 33.001 226.837 32.224 226.388 31.327L226.254 31.506C226.672 32.941 226.926 34.286 227.016 35.542C227.106 36.768 227.151 37.963 227.151 39.129V50.07H219.976V21.686H227.106L235.177 33.704C235.805 34.63 236.328 35.437 236.747 36.125C237.166 36.782 237.554 37.44 237.913 38.098C238.272 38.756 238.675 39.533 239.124 40.429L239.258 40.25C238.959 38.995 238.735 37.784 238.585 36.618C238.436 35.422 238.361 34.241 238.361 33.076V21.686Z" fill="#F7F7F7"/>
+          <defs>
+            <filter id="f0" x="-0.024" y="-0.024" width="72" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="bg"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset/><feGaussianBlur stdDeviation="5"/><feComposite in2="a" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0.2 0"/><feBlend in2="bg" result="s"/><feBlend in="SourceGraphic" in2="s"/>
+            </filter>
+            <linearGradient id="p0" x1="29.362" y1="17.768" x2="35.988" y2="61.976" gradientUnits="userSpaceOnUse"><stop stop-color="#DFDCF2"/><stop offset="0.286" stop-color="white"/></linearGradient>
+            <linearGradient id="p1" x1="41.448" y1="26.981" x2="41.448" y2="72.607" gradientUnits="userSpaceOnUse"><stop stop-color="#3311FF"/><stop offset="1"/></linearGradient>
+            <linearGradient id="p2" x1="35.992" y1="30.299" x2="35.992" y2="78.583" gradientUnits="userSpaceOnUse"><stop stop-color="#A12CFF"/><stop offset="1"/></linearGradient>
+            <linearGradient id="p3" x1="58.358" y1="46.472" x2="58.358" y2="101.549" gradientUnits="userSpaceOnUse"><stop stop-color="#F606FF"/><stop offset="1"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PANEL BORDERS ═══ -->
+  <div class="panel-border cam1-border"></div>
+  <div class="panel-border cam2-border"></div>
+  <div class="panel-border chat-border"></div>
+
+  <!-- ═══ PILLS ═══ -->
+  <div class="pill pill-cam1" id="cam1Pill">Steve</div>
+  <div class="pill pill-cam2" id="cam2Pill">Steven</div>
+  <div class="pill pill-chat" id="chatPill">Live chat</div>
+
+  <script>
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('title')) document.getElementById('showTitle').textContent = p.get('title');
+    if (p.get('episode')) document.getElementById('episodeTag').textContent = 'Episode ' + p.get('episode');
+    if (p.get('speaker1')) document.getElementById('cam1Pill').textContent = p.get('speaker1');
+    if (p.get('speaker2')) document.getElementById('cam2Pill').textContent = p.get('speaker2');
+  </script>
+
+</body>
+</html>

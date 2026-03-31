@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap');
+
+  /* Scale factor: 1920 / 1512 = 1.2698 */
+  :root {
+    --font: 'DM Sans', sans-serif;
+
+    /* === DARK THEME === */
+    --bg: #171717;
+    --header-text: #fff;
+    --pill-bg: #7a4ba0;
+    --pill-text: #fff;
+    --content-bg: #fff;
+
+    /* Scaled dimensions (1512 → 1920) */
+    --outer-px: 89px;
+    --outer-pt: 38px;
+    --header-gap: 34px;
+    --content-px: 102px;
+    --content-pt: 76px;
+    --content-pb: 76px;
+    --content-radius: 51px;
+    --panel-gap: 38px;
+    --col-gap: 38px;
+
+    --cam-w: 797px;
+    --cam-h: 448px;
+    --cam-r: 23px;
+    --chat-w: 696px;
+    --chat-h: 935px;
+    --chat-r: 24px;
+
+    --title-size: 51px;
+    --episode-size: 38px;
+    --pill-size: 32px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .scene {
+    width: 1920px;
+    height: 1080px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    padding: var(--outer-pt) var(--outer-px) 0;
+    gap: var(--header-gap);
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 38px;
+    flex-shrink: 0;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+  }
+
+  .show-title {
+    font-family: var(--font);
+    font-size: var(--title-size);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--header-text);
+    line-height: 1.1;
+  }
+
+  .episode-tag {
+    font-family: var(--font);
+    font-size: var(--episode-size);
+    font-weight: 500;
+    color: var(--header-text);
+    line-height: 1.1;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .powered-by {
+    font-family: var(--font);
+    font-size: var(--episode-size);
+    font-weight: 500;
+    color: var(--header-text);
+    line-height: 1.1;
+  }
+
+  .triton-logo svg {
+    height: 66px;
+    width: auto;
+    display: block;
+  }
+
+  /* ── White content container ── */
+  .content {
+    flex: 1;
+    background: var(--content-bg);
+    border-radius: var(--content-radius) var(--content-radius) 0 0;
+    padding: var(--content-pt) var(--content-px) 0;
+    overflow: hidden;
+  }
+
+  .panels {
+    display: flex;
+    gap: var(--col-gap);
+    justify-content: center;
+  }
+
+  /* ── Left column: 2 stacked camera panels ── */
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--panel-gap);
+  }
+
+  /* ── Panel (camera or chat) ── */
+  .panel {
+    position: relative;
+    border-radius: var(--cam-r);
+    border: 1px solid rgba(23, 23, 23, 0.05);
+    box-shadow: 0px 3.9px 5.9px 0 rgba(23, 23, 23, 0.05);
+    overflow: visible;
+  }
+
+  .panel--cam {
+    width: var(--cam-w);
+    height: var(--cam-h);
+    border-radius: var(--cam-r);
+    /* Transparent cutout for OBS camera source behind */
+    background: transparent;
+  }
+
+  .panel--chat {
+    width: var(--chat-w);
+    height: var(--chat-h);
+    border-radius: var(--chat-r);
+    background: transparent;
+  }
+
+  /* ── Pill label ── */
+  .pill {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pill-bg);
+    padding: 4px 30px;
+    border-radius: 0 0 24px 24px;
+    z-index: 2;
+  }
+
+  .pill-text {
+    font-family: var(--font);
+    font-size: var(--pill-size);
+    font-weight: 500;
+    color: var(--pill-text);
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+
+  <div class="scene">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <span class="show-title" id="showTitle">PIRATES PARLEY</span>
+        <span class="episode-tag" id="episodeTag">Episode 1</span>
+      </div>
+      <div class="header-right">
+        <span class="powered-by">Powered by</span>
+        <div class="triton-logo">
+          <svg width="246" height="72" viewBox="0 0 246 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#filter0_d_obs)">
+              <path d="M35.988 61.9759C50.3407 61.9759 61.976 50.3407 61.976 35.988C61.976 21.6352 50.3407 10 35.988 10C21.6352 10 10 21.6352 10 35.988C10 50.3407 21.6352 61.9759 35.988 61.9759Z" fill="url(#paint0_obs)"/>
+              <mask id="mask0_obs" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="10" y="10" width="52" height="52">
+                <path d="M35.988 61.9759C50.3407 61.9759 61.976 50.3407 61.976 35.988C61.976 21.6352 50.3407 10 35.988 10C21.6352 10 10 21.6352 10 35.988C10 50.3407 21.6352 61.9759 35.988 61.9759Z" fill="#D9D9D9"/>
+              </mask>
+              <g mask="url(#mask0_obs)">
+                <path d="M40.8463 31.8648C25.5227 22.9535 10.7942 28.252 5.34534 31.9651V72.6071H77.5505V30.5602C71.7007 34.6077 56.1698 40.7759 40.8463 31.8648Z" fill="url(#paint1_obs)"/>
+                <path d="M36.6302 35.4676C52.8938 26.0374 68.526 31.6446 74.309 35.5738V78.5834H-2.32593V34.087C3.88293 38.3703 20.3665 44.8979 36.6302 35.4676Z" fill="url(#paint2_obs)"/>
+                <path d="M57.6286 52.3673C39.0461 41.6106 21.1851 48.0066 14.5774 52.4885V101.549H102.139V50.7926C95.0451 55.6783 76.2112 63.1242 57.6286 52.3673Z" fill="url(#paint3_obs)"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M35.988 58.669C48.5145 58.669 58.669 48.5145 58.669 35.988C58.669 23.4614 48.5145 13.3069 35.988 13.3069C23.4614 13.3069 13.3069 23.4614 13.3069 35.988C13.3069 48.5145 23.4614 58.669 35.988 58.669ZM35.988 62.3299C50.5359 62.3299 62.3297 50.5361 62.3297 35.988C62.3297 21.4399 50.5359 9.64624 35.988 9.64624C21.4399 9.64624 9.64621 21.4399 9.64621 35.988C9.64621 50.5361 21.4399 62.3299 35.988 62.3299Z" fill="white"/>
+              </g>
+            </g>
+            <path d="M86.5226 50.0702V27.7396H78.4511V21.6863H101.769V27.7396H93.6975V50.0702H86.5226Z" fill="#F7F7F7"/>
+            <path d="M115.672 50.0702H108.497V21.6863H122.04C125.597 21.6863 128.183 22.4933 129.797 24.1077C131.441 25.6918 132.264 28.0386 132.264 31.1474C132.264 33.4794 131.681 35.4821 130.515 37.1563C129.349 38.8003 127.809 39.8317 125.896 40.2503L125.851 40.3847C126.598 40.8631 127.421 41.6551 128.318 42.7614C129.214 43.8674 130.096 45.078 130.963 46.3933C131.86 47.6787 132.652 48.8896 133.34 50.0255V50.0702H124.999L120.156 42.8958C119.738 42.2679 119.394 41.8196 119.125 41.5505C118.886 41.2814 118.587 41.1171 118.228 41.0573C117.899 40.9975 117.361 40.9676 116.614 40.9676H115.672V50.0702ZM120.874 27.5155H115.672V35.1384H120.874C122.369 35.1384 123.4 34.8394 123.968 34.2414C124.566 33.6437 124.865 32.6721 124.865 31.3268C124.865 29.9816 124.566 29.0102 123.968 28.4122C123.4 27.8145 122.369 27.5155 120.874 27.5155Z" fill="#F7F7F7"/>
+            <path d="M148.162 50.0702H140.987V21.6863H148.162V50.0702Z" fill="#F7F7F7"/>
+            <path d="M162.972 50.0702V27.7396H154.9V21.6863H178.218V27.7396H170.147V50.0702H162.972Z" fill="#F7F7F7"/>
+            <path d="M184.049 35.8557C184.049 32.2386 184.453 29.3687 185.26 27.2464C186.097 25.124 187.517 23.5993 189.52 22.6727C191.553 21.7458 194.378 21.2825 197.996 21.2825C200.716 21.2825 202.973 21.5368 204.767 22.0448C206.56 22.5531 207.98 23.3752 209.027 24.5112C210.073 25.6471 210.805 27.1567 211.224 29.0401C211.672 30.8934 211.897 33.1653 211.897 35.8557C211.897 38.5761 211.672 40.8779 211.224 42.7613C210.805 44.6146 210.073 46.1094 209.027 47.2453C207.98 48.3812 206.56 49.2034 204.767 49.7114C202.973 50.2197 200.716 50.4737 197.996 50.4737C195.275 50.4737 193.018 50.2197 191.224 49.7114C189.431 49.2034 188.01 48.3812 186.964 47.2453C185.918 46.1094 185.17 44.6146 184.722 42.7613C184.274 40.8779 184.049 38.5761 184.049 35.8557ZM197.996 44.196C199.909 44.196 201.344 43.9571 202.3 43.4787C203.257 43.0003 203.9 42.1633 204.228 40.9676C204.557 39.7419 204.722 38.0379 204.722 35.8557C204.722 33.7035 204.557 32.0293 204.228 30.8336C203.9 29.6378 203.257 28.8009 202.3 28.3225C201.344 27.8145 199.909 27.5602 197.996 27.5602C196.112 27.5602 194.677 27.8145 193.691 28.3225C192.734 28.8009 192.076 29.6378 191.718 30.8336C191.389 32.0293 191.224 33.7035 191.224 35.8557C191.224 38.0379 191.389 39.7419 191.718 40.9676C192.076 42.1633 192.734 43.0003 193.691 43.4787C194.677 43.9571 196.112 44.196 197.996 44.196Z" fill="#F7F7F7"/>
+            <path d="M238.361 21.6863H245.536V50.0702H238.406L230.335 38.053C229.707 37.0965 229.184 36.2892 228.765 35.6316C228.346 34.9738 227.958 34.3163 227.599 33.6585C227.24 33.001 226.837 32.2238 226.388 31.3268L226.254 31.5062C226.672 32.9412 226.926 34.2864 227.016 35.5419C227.106 36.7676 227.151 37.9633 227.151 39.1292V50.0702H219.976V21.6863H227.106L235.177 33.7035C235.805 34.6301 236.328 35.4372 236.747 36.1249C237.166 36.7824 237.554 37.4402 237.913 38.0977C238.272 38.7555 238.675 39.5327 239.124 40.4294L239.258 40.2503C238.959 38.9947 238.735 37.7839 238.585 36.6181C238.436 35.4223 238.361 34.2414 238.361 33.0756V21.6863Z" fill="#F7F7F7"/>
+            <defs>
+              <filter id="filter0_d_obs" x="-0.024" y="-0.024" width="72" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset/><feGaussianBlur stdDeviation="5"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0.2 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1"/><feBlend mode="normal" in="SourceGraphic" in2="effect1" result="shape"/>
+              </filter>
+              <linearGradient id="paint0_obs" x1="29.36" y1="17.77" x2="35.99" y2="61.98" gradientUnits="userSpaceOnUse"><stop stop-color="#DFDCF2"/><stop offset="0.286" stop-color="white"/></linearGradient>
+              <linearGradient id="paint1_obs" x1="41.45" y1="26.98" x2="41.45" y2="72.61" gradientUnits="userSpaceOnUse"><stop stop-color="#3311FF"/><stop offset="1"/></linearGradient>
+              <linearGradient id="paint2_obs" x1="35.99" y1="30.3" x2="35.99" y2="78.58" gradientUnits="userSpaceOnUse"><stop stop-color="#A12CFF"/><stop offset="1"/></linearGradient>
+              <linearGradient id="paint3_obs" x1="58.36" y1="46.47" x2="58.36" y2="101.55" gradientUnits="userSpaceOnUse"><stop stop-color="#F606FF"/><stop offset="1"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- White content container -->
+    <div class="content">
+      <div class="panels">
+        <!-- Left: 2 stacked camera panels -->
+        <div class="left-col">
+          <div class="panel panel--cam">
+            <div class="pill"><span class="pill-text" id="camName1">Live chat</span></div>
+          </div>
+          <div class="panel panel--cam">
+            <div class="pill"><span class="pill-text" id="camName2">Live chat</span></div>
+          </div>
+        </div>
+        <!-- Right: chat panel -->
+        <div class="panel panel--chat">
+          <div class="pill"><span class="pill-text">Live chat</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var ep = params.get('episode');
+    var t = params.get('title');
+    if (ep) document.getElementById('episodeTag').textContent = 'Episode ' + ep;
+    if (t) document.getElementById('showTitle').textContent = t;
+    if (params.get('speaker1')) document.getElementById('camName1').textContent = params.get('speaker1');
+    if (params.get('speaker2')) document.getElementById('camName2').textContent = params.get('speaker2');
+
+    // Theme toggle via URL param: ?theme=light
+    if (params.get('theme') === 'light') {
+      document.documentElement.style.setProperty('--bg', '#f7f7f7');
+      document.documentElement.style.setProperty('--header-text', '#000');
+      document.documentElement.style.setProperty('--pill-bg', '#070707');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;900&display=swap');
+
+  :root {
+    --bg: #f7f7f7;
+    --text: #000;
+    --pill-bg: #070707;
+    --content-bg: #fff;
+
+    --header-h: 95px;
+    --cam-x: 199px;  --cam-w: 800px;  --cam-h: 450px;
+    --cam1-y: 130px; --cam2-y: 610px;
+    --chat-x: 1029px; --chat-y: 130px;
+    --chat-w: 692px;  --chat-h: 930px;
+    --panel-r: 24px;
+    --content-r: 40px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+
+  .frame { position: absolute; top: 0; left: 0; z-index: 1; }
+
+  .header {
+    position: absolute; top: 0; left: 0;
+    width: 1920px; height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 100px;
+    z-index: 10;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+  }
+
+  .header-left, .header-right {
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .show-title {
+    font-size: 50px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: -0.02em;
+  }
+
+  .secondary { font-size: 38px; font-weight: 500; }
+
+  .triton-logo { display: flex; align-items: center; }
+  .triton-logo svg { height: 52px; width: auto; }
+
+  .panel-border {
+    position: absolute;
+    border: 1px solid rgba(23, 23, 23, 0.05);
+    border-radius: var(--panel-r);
+    box-shadow: 0px 3px 5px 0 rgba(23, 23, 23, 0.05);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .cam1-border { left: var(--cam-x); top: var(--cam1-y); width: var(--cam-w); height: var(--cam-h); }
+  .cam2-border { left: var(--cam-x); top: var(--cam2-y); width: var(--cam-w); height: var(--cam-h); }
+  .chat-border { left: var(--chat-x); top: var(--chat-y); width: var(--chat-w); height: var(--chat-h); }
+
+  .pill {
+    position: absolute;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px; font-weight: 500;
+    color: #fff;
+    background: var(--pill-bg);
+    padding: 10px 30px;
+    border-radius: 0 0 16px 16px;
+    transform: translateX(-50%);
+    z-index: 12;
+  }
+
+  .pill-cam1 { left: calc(var(--cam-x) + var(--cam-w) / 2); top: var(--cam1-y); }
+  .pill-cam2 { left: calc(var(--cam-x) + var(--cam-w) / 2); top: var(--cam2-y); }
+  .pill-chat { left: calc(var(--chat-x) + var(--chat-w) / 2); top: var(--chat-y); }
+
+</style>
+</head>
+<body>
+
+  <svg class="frame" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <mask id="m">
+        <rect width="1920" height="1080" fill="white"/>
+        <rect x="199" y="130" width="800" height="450" rx="24" fill="black"/>
+        <rect x="199" y="610" width="800" height="450" rx="24" fill="black"/>
+        <rect x="1029" y="130" width="692" height="930" rx="24" fill="black"/>
+      </mask>
+    </defs>
+    <rect width="1920" height="1080" fill="#f7f7f7" mask="url(#m)"/>
+    <path d="M110,95 H1810 Q1850,95 1850,135 V1080 H70 V135 Q70,95 110,95 Z" fill="white" mask="url(#m)"/>
+  </svg>
+
+  <div class="header">
+    <div class="header-left">
+      <span class="show-title" id="showTitle">PIRATES PARLEY</span>
+      <span class="secondary" id="episodeTag">Episode 1</span>
+    </div>
+    <div class="header-right">
+      <span class="secondary">Powered by</span>
+      <div class="triton-logo">
+        <svg width="277" height="130" viewBox="0 0 277 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:52px;width:auto;" preserveAspectRatio="xMidYMid meet">
+          <path d="M116.423 70.032V47.512H108.283V41.407H131.799V47.512H123.659V70.032H116.423Z" fill="black"/>
+          <path d="M146.034 70.032H138.799V41.407H152.456C156.044 41.407 158.652 42.221 160.28 43.849C161.938 45.447 162.767 47.813 162.767 50.948C162.767 53.3 162.179 55.32 161.003 57.008C159.827 58.666 158.275 59.706 156.345 60.128L156.3 60.264C157.054 60.746 157.883 61.545 158.787 62.661C159.692 63.776 160.581 64.997 161.455 66.324C162.36 67.62 163.159 68.841 163.852 69.987V70.032H155.441L150.557 62.796C150.135 62.163 149.788 61.711 149.517 61.44C149.275 61.168 148.974 61.003 148.612 60.942C148.281 60.882 147.738 60.852 146.984 60.852H146.034V70.032ZM151.28 47.286H146.034V54.973H151.28C152.788 54.973 153.828 54.672 154.401 54.069C155.004 53.466 155.305 52.486 155.305 51.129C155.305 49.773 155.004 48.793 154.401 48.19C153.828 47.587 152.788 47.286 151.28 47.286Z" fill="black"/>
+          <path d="M178.087 70.032H170.852V41.407H178.087V70.032Z" fill="black"/>
+          <path d="M193.228 70.032V47.512H185.088V41.407H208.604V47.512H200.464V70.032H193.228Z" fill="black"/>
+          <path d="M215.604 55.697C215.604 52.049 216.011 49.155 216.825 47.015C217.669 44.874 219.101 43.337 221.121 42.402C223.171 41.467 226.02 41 229.668 41C232.411 41 234.688 41.256 236.497 41.769C238.306 42.281 239.737 43.111 240.793 44.256C241.848 45.402 242.587 46.924 243.009 48.823C243.461 50.692 243.687 52.984 243.687 55.697C243.687 58.44 243.461 60.762 243.009 62.661C242.587 64.53 241.848 66.037 240.793 67.183C239.737 68.329 238.306 69.158 236.497 69.67C234.688 70.183 232.411 70.439 229.668 70.439C226.924 70.439 224.648 70.183 222.839 69.67C221.03 69.158 219.598 68.329 218.543 67.183C217.488 66.037 216.734 64.53 216.282 62.661C215.83 60.762 215.604 58.44 215.604 55.697ZM229.668 64.108C231.597 64.108 233.045 63.867 234.009 63.384C234.974 62.902 235.622 62.058 235.954 60.852C236.286 59.616 236.451 57.898 236.451 55.697C236.451 53.526 236.286 51.838 235.954 50.632C235.622 49.426 234.974 48.582 234.009 48.1C233.045 47.587 231.597 47.331 229.668 47.331C227.769 47.331 226.322 47.587 225.327 48.1C224.362 48.582 223.699 49.426 223.337 50.632C223.005 51.838 222.839 53.526 222.839 55.697C222.839 57.898 223.005 59.616 223.337 60.852C223.699 62.058 224.362 62.902 225.327 63.384C226.322 63.867 227.769 64.108 229.668 64.108Z" fill="black"/>
+          <path d="M269.228 41.407H276.463V70.032H269.273L261.133 57.913C260.5 56.948 259.972 56.134 259.55 55.471C259.128 54.807 258.736 54.144 258.374 53.481C258.013 52.818 257.606 52.034 257.153 51.129L257.018 51.31C257.44 52.757 257.696 54.114 257.787 55.38C257.877 56.616 257.922 57.822 257.922 58.998V70.032H250.687V41.407H257.877L266.017 53.526C266.65 54.461 267.178 55.275 267.6 55.968C268.022 56.631 268.414 57.295 268.776 57.958C269.137 58.621 269.544 59.405 269.997 60.309L270.132 60.128C269.831 58.862 269.605 57.641 269.454 56.465C269.303 55.26 269.228 54.069 269.228 52.893V41.407Z" fill="black"/>
+          <g filter="url(#f0l)">
+            <path d="M74.665 80.371C88.568 80.371 99.839 69.1 99.839 55.197C99.839 41.294 88.568 30.023 74.665 30.023C60.762 30.023 49.491 41.294 49.491 55.197C49.491 69.1 60.762 80.371 74.665 80.371Z" fill="url(#p0l)"/>
+            <mask id="lml" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="49" y="30" width="51" height="51">
+              <path d="M74.665 80.371C88.568 80.371 99.839 69.1 99.839 55.197C99.839 41.294 88.568 30.023 74.665 30.023C60.762 30.023 49.491 41.294 49.491 55.197C49.491 69.1 60.762 80.371 74.665 80.371Z" fill="#D9D9D9"/>
+            </mask>
+            <g mask="url(#lml)">
+              <path d="M79.371 51.203C64.528 42.571 50.26 47.703 44.982 51.3V90.669H114.925V49.939C109.259 53.86 94.215 59.835 79.371 51.203Z" fill="url(#p1l)"/>
+              <path d="M75.287 54.693C91.041 45.558 106.184 50.99 111.785 54.796V96.458H37.551V53.356C43.566 57.505 59.533 63.828 75.287 54.693Z" fill="url(#p2l)"/>
+              <path d="M95.628 71.063C77.627 60.643 60.326 66.839 53.925 71.181V118.704H138.744V69.538C131.872 74.27 113.628 81.483 95.628 71.063Z" fill="url(#p3l)"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M74.665 77.167C86.799 77.167 96.635 67.331 96.635 55.197C96.635 43.063 86.799 33.226 74.665 33.226C62.531 33.226 52.694 43.063 52.694 55.197C52.694 67.331 62.531 77.167 74.665 77.167ZM74.665 80.714C88.757 80.714 100.181 69.289 100.181 55.197C100.181 41.105 88.757 29.68 74.665 29.68C60.573 29.68 49.148 41.105 49.148 55.197C49.148 69.289 60.573 80.714 74.665 80.714Z" fill="white"/>
+            </g>
+          </g>
+          <defs>
+            <filter id="f0l" x="-0.023" y="-19.491" width="149.353" height="149.353" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="bg"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/><feOffset/><feGaussianBlur stdDeviation="24.746"/><feComposite in2="a" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0.2 0"/><feBlend in2="bg" result="s"/><feBlend in="SourceGraphic" in2="s"/>
+            </filter>
+            <linearGradient id="p0l" x1="68.247" y1="37.548" x2="74.665" y2="80.371" gradientUnits="userSpaceOnUse"><stop stop-color="#DFDCF2"/><stop offset="0.286" stop-color="white"/></linearGradient>
+            <linearGradient id="p1l" x1="79.954" y1="46.472" x2="79.954" y2="90.669" gradientUnits="userSpaceOnUse"><stop stop-color="#3311FF"/><stop offset="1"/></linearGradient>
+            <linearGradient id="p2l" x1="74.668" y1="49.686" x2="74.668" y2="96.458" gradientUnits="userSpaceOnUse"><stop stop-color="#A12CFF"/><stop offset="1"/></linearGradient>
+            <linearGradient id="p3l" x1="96.335" y1="65.352" x2="96.335" y2="118.704" gradientUnits="userSpaceOnUse"><stop stop-color="#F606FF"/><stop offset="1"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-border cam1-border"></div>
+  <div class="panel-border cam2-border"></div>
+  <div class="panel-border chat-border"></div>
+
+  <div class="pill pill-cam1" id="cam1Pill">Steve</div>
+  <div class="pill pill-cam2" id="cam2Pill">Steven</div>
+  <div class="pill pill-chat" id="chatPill">Live chat</div>
+
+  <script>
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('title')) document.getElementById('showTitle').textContent = p.get('title');
+    if (p.get('episode')) document.getElementById('episodeTag').textContent = 'Episode ' + p.get('episode');
+    if (p.get('speaker1')) document.getElementById('cam1Pill').textContent = p.get('speaker1');
+    if (p.get('speaker2')) document.getElementById('cam2Pill').textContent = p.get('speaker2');
+  </script>
+
+</body>
+</html>

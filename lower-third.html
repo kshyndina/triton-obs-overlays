@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  /* ── Fonts ── */
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Work+Sans:wght@400;500&family=Geist+Mono:wght@300&display=swap');
+
+  @font-face { font-family: 'DM Sans Local'; src: url('fonts/DMSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Work Sans Local'; src: url('fonts/WorkSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Work Sans Local'; src: url('fonts/WorkSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Geist Mono Local'; src: url('fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+
+  :root {
+    --primary: #7A4BA0;
+    --secondary: #8ACDEA;
+    --accent: #FFC845;
+    --foreground: #171717;
+    --soft-white: #F7F7F7;
+
+    --font-header: 'DM Sans', 'DM Sans Local', sans-serif;
+    --font-sans: 'Work Sans', 'Work Sans Local', sans-serif;
+    --font-mono: 'Geist Mono', 'Geist Mono Local', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 600px;
+    height: 120px;
+    overflow: hidden;
+    /* NO background-color — transparent in OBS */
+  }
+
+  /* ═══════════════════════════════════════════════
+     LOWER THIRD — dark section pattern
+     bg: #171717, radius: 16px (rounded-2xl)
+     border-left: 3px solid #7A4BA0
+     Shadow: card-level
+     Name: DM Sans 700, #F7F7F7 — flat, no gradient
+     Role: Work Sans 400, white/70
+     Company: #8ACDEA (secondary blue)
+     Handle: Geist Mono 300, secondary blue
+     Padding: px-5 py-3
+     ═══════════════════════════════════════════════ */
+  .lower-third {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    display: flex;
+    align-items: stretch;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    will-change: transform, opacity;
+  }
+
+  .lower-third.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .content {
+    background: var(--foreground);
+    padding: 12px 20px;    /* py-3 px-5 */
+    border-radius: 16px;   /* rounded-2xl */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    border-left: 3px solid var(--primary);
+    box-shadow: 0px 4px 6px 0px rgba(23, 23, 23, 0.05);
+  }
+
+  /* ── Name row ── */
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .name {
+    font-family: var(--font-header);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--soft-white);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    /* Flat white — NO gradient text */
+  }
+
+  .handle {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--secondary);
+    letter-spacing: 0.01em;
+    opacity: 0.85;
+  }
+
+  /* ── Title row ── */
+  .title {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14px;
+    color: rgba(247, 247, 247, 0.7);   /* white/70 */
+    line-height: 1.3;
+  }
+
+  /* Company name in secondary blue */
+  .title .company {
+    color: var(--secondary);
+  }
+
+  /* ── Stagger animation (transform + opacity only) ── */
+  .name-row,
+  .title {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+  }
+
+  .lower-third.visible .name-row {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .lower-third.visible .title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.08s;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="lower-third" id="lowerThird">
+    <div class="content">
+      <div class="name-row">
+        <span class="name" id="nameText">Speaker Name</span>
+        <span class="handle" id="handleText"></span>
+      </div>
+      <div class="title" id="titleText">Role @ <span class="company" id="companyText">Company</span></div>
+    </div>
+  </div>
+
+  <script>
+    // ── URL params ──
+    // ?name=Steve&title=BD%20%26%20Operations&company=Triton&handle=@SteveCleanBrook
+    //
+    // If no separate &company= param, put the full title in the title field.
+    // The company span turns blue automatically.
+    const params = new URLSearchParams(window.location.search);
+    const el = {
+      name: document.getElementById('nameText'),
+      title: document.getElementById('titleText'),
+      company: document.getElementById('companyText'),
+      handle: document.getElementById('handleText'),
+      root: document.getElementById('lowerThird')
+    };
+
+    if (params.get('name')) el.name.textContent = params.get('name');
+
+    // If both title and company are provided, format as "Role @ Company"
+    // If only title, use it as-is (no blue company span)
+    if (params.get('title') && params.get('company')) {
+      el.title.innerHTML = '';
+      el.title.textContent = params.get('title') + ' @ ';
+      var companySpan = document.createElement('span');
+      companySpan.className = 'company';
+      companySpan.textContent = params.get('company');
+      el.title.appendChild(companySpan);
+    } else if (params.get('title')) {
+      el.title.textContent = params.get('title');
+    }
+
+    if (params.get('handle')) {
+      el.handle.textContent = params.get('handle');
+      el.handle.style.display = 'inline';
+    } else {
+      el.handle.style.display = 'none';
+    }
+
+    // ── OBS visibility events ──
+    window.addEventListener('obsSourceActiveChanged', function(event) {
+      if (event.detail.active) {
+        el.root.classList.add('visible');
+      } else {
+        el.root.classList.remove('visible');
+      }
+    });
+
+    // Auto-show for browser preview
+    if (typeof window.obsstudio === 'undefined') {
+      setTimeout(function() {
+        el.root.classList.add('visible');
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
